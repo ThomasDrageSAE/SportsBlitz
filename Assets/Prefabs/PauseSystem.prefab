@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2130594483360847352}
-  - component: {fileID: 1310207634967119746}
+  - component: {fileID: 8329597114407491356}
   m_Layer: 0
   m_Name: PauseSystem
   m_TagString: Untagged
@@ -32,7 +32,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1310207634967119746
+--- !u!114 &8329597114407491356
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4906f02467882b6408e207643cf42d02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pausePanel: {fileID: 7919626370506191953, guid: fe6b480c991ae4143853a55744f698f1, type: 3}
+  pausePanel: {fileID: 0}
   pauseKey: 27

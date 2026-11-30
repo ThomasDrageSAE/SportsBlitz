@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class IntroManager : MonoBehaviour
@@ -10,12 +11,12 @@ public class IntroManager : MonoBehaviour
 
     void Start()
     {
-        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource = gameObject.GetComponent<AudioSource>();
     }
 
     void Update()
     {
-        if (!clicked && Input.GetMouseButtonDown(0))
+        if (!clicked && Mouse.current.leftButton.wasPressedThisFrame)
         {
             clicked = true;
             StartCoroutine(PlayClickAndLoad());
@@ -24,15 +25,15 @@ public class IntroManager : MonoBehaviour
 
     private System.Collections.IEnumerator PlayClickAndLoad()
     {
-        
+
         if (clickSound != null)
             audioSource.PlayOneShot(clickSound);
 
-       
+
         if (MusicManager.Instance != null)
             MusicManager.Instance.PlayMusic();
 
-       
+
         yield return new WaitForSeconds(0.5f);
 
         SceneManager.LoadScene(nextSceneName);

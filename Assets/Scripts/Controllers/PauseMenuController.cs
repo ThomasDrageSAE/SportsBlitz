@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class PauseMenuController : MonoBehaviour
@@ -15,7 +16,7 @@ public class PauseMenuController : MonoBehaviour
 
     void Awake()
     {
-       
+
         if (Instance == null)
         {
             Instance = this;
@@ -33,7 +34,7 @@ public class PauseMenuController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(pauseKey))
+        if (Keyboard.current.escapeKey.wasPressedThisFrame)
         {
             if (isPaused)
                 ResumeGame();
@@ -68,20 +69,20 @@ public class PauseMenuController : MonoBehaviour
         // Unpause
         Time.timeScale = 1f;
 
-        
+
         if (pausePanel != null)
             pausePanel.SetActive(false);
-        
+
         if (SportsBlitzGameManager.Instance != null)
         {
             SportsBlitzGameManager.Instance.ResetStats();
         }
 
         // Stop all audio 
-        var sounds = FindObjectsOfType<AudioSource>();
+        var sounds = FindObjectsByType<AudioSource>();
         foreach (var s in sounds)
             s.Stop();
-        
+
         SceneManager.LoadScene(0);
     }
 

@@ -50,6 +50,7 @@ public class HighScoreManager : MonoBehaviour
             scores.RemoveRange(10, scores.Count - 10);
 
         SaveScores();
+
     }
 
     // Save using JSON
